@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Run or Pass?</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --accent: #2ee59d;
+      --accent2: #1f6feb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(1200px 800px at 30% 20%, rgba(46,229,157,.18), transparent 60%),
+                  radial-gradient(900px 700px at 70% 60%, rgba(31,111,235,.18), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .card {
+      width: min(560px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      background: rgba(46,229,157,.12);
+      border: 1px solid rgba(46,229,157,.25);
+      color: var(--accent);
+      font-weight:650;
+      letter-spacing:.2px;
+      font-size:12px;
+      text-transform:uppercase;
+    }
+    h1{ margin:14px 0 6px; font-size:28px; line-height:1.15; }
+    p{ margin:0 0 16px; color:var(--muted); line-height:1.45; font-size:15px; }
+    .btnrow{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+    button{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:14px 14px;
+      border-radius:14px;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease, outline-color .15s ease;
+      outline:2px solid rgba(255,255,255,0);
+    }
+    button:hover{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18); }
+    button:active{ transform: translateY(1px); }
+    #runBtn:hover{ outline-color: rgba(46,229,157,.35); }
+    #passBtn:hover{ outline-color: rgba(31,111,235,.35); }
+
+    .result{
+      display:none;
+      margin-top:16px;
+      padding:14px 14px;
+      border-radius:14px;
+      border:1px solid rgba(46,229,157,.25);
+      background: rgba(46,229,157,.10);
+    }
+    .result h2{ margin:0 0 6px; font-size:18px; }
+    .result p{ margin:0; color:var(--text); }
+
+    .brand{
+      margin-top:14px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      color: rgba(230,237,243,.75);
+      font-size:12px;
+    }
+    .badge{
+      padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .fine{ margin-top:14px; font-size:12px; color: rgba(230,237,243,.60); }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-live="polite">
+    <span class="kicker">Timeout • Quick Pick</span>
+    <h1>Do they run or pass here?</h1>
+    <p>Tap your prediction. (Demo: this always “wins” for presentation purposes.)</p>
+
+    <section class="btnrow" aria-label="Pick run or pass">
+      <button id="runBtn" type="button">RUN</button>
+      <button id="passBtn" type="button">PASS</button>
+    </section>
+
+    <section class="result" id="resultBox" aria-label="Result">
+      <h2>Congratulations!</h2>
+      <p id="resultText"></p>
+    </section>
+
+    <div class="brand">
+      <span class="badge">Uber Eats (concept demo)</span>
+      <span class="badge">Free delivery → next order</span>
+    </div>
+
+    <div class="fine">
+      Note: For a real campaign, the “correct” outcome would be determined by live game data.
+    </div>
+  </main>
+
+<script>
+  const resultBox = document.getElementById('resultBox');
+  const resultText = document.getElementById('resultText');
+
+  function showWin(choice) {
+    resultText.textContent =
+      "You picked " + choice + " correctly. Because of that… have free delivery on us with your next order.";
+    resultBox.style.display = 'block';
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.getElementById('runBtn').addEventListener('click', () => showWin('RUN'));
+  document.getElementById('passBtn').addEventListener('click', () => showWin('PASS'));
+</script>
+</body>
+</html>
